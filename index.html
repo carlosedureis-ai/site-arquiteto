@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arquiteto | Espaços de Vida</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Lenis for smooth scroll -->
+  <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+  
+  <style>
+    :root {
+      --background: #f2efea;
+      --surface: #ffffff;
+      --surface-secondary: #ebe7df;
+
+      --text-primary: #241f21;
+      --text-secondary: #524945;
+      --text-muted: #7a716d;
+
+      --brand-dark: #042d2b;
+      --accent-yellow: #e9e778;
+      --accent-coral: #f76c46;
+      --accent-green: #bacfa3;
+      --accent-blue: #85a1c5;
+      --accent-kraft: #c6af88;
+
+      --font-primary: "Outfit", sans-serif;
+
+      --grid-columns: 24;
+      --grid-gap: clamp(14px, 9.71px + 1.1vw, 28px);
+      --page-margin: clamp(16px, 10.15px + 1.5vw, 36px);
+
+      --radius-button: 12px;
+      --radius-input: 16px;
+      --radius-pill: 999px;
+
+      --ease-out: cubic-bezier(0.19, 1, 0.22, 1);
+      --transition: 0.5s var(--ease-out);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-primary);
+      background-color: var(--background);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      font-weight: 500;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Typography */
+    .title-1 { font-size: clamp(80px, 67.91px + 3.1vw, 120px); line-height: 1; letter-spacing: -0.04em; font-weight: 500; }
+    .title-2 { font-size: clamp(32px, 22.64px + 2.4vw, 64px); line-height: 1.05; letter-spacing: -0.02em; font-weight: 500; }
+    .title-3 { font-size: clamp(30px, 22.2px + 2vw, 56px); line-height: 1.1; letter-spacing: -0.04em; font-weight: 500; }
+    .body-big { font-size: clamp(16px, 15px + 0.5vw, 18px); line-height: 1.4; letter-spacing: -0.02em; font-weight: 500; }
+    .body { font-size: clamp(14px, 13.22px + 0.2vw, 16px); line-height: 1.4; letter-spacing: -0.02em; font-weight: 500; }
+
+    /* Layout */
+    .container {
+      padding: 0 var(--page-margin);
+    }
+    
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(var(--grid-columns), 1fr);
+      gap: var(--grid-gap);
+    }
+
+    section {
+      padding: clamp(60px, 8vw, 120px) 0;
+    }
+
+    /* Buttons */
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: clamp(11px, 10.22px + 0.2vw, 13px) 24px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform var(--transition), background-color var(--transition);
+      border-radius: var(--radius-button);
+    }
+    
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button-dark {
+      background: var(--text-primary);
+      color: var(--surface-secondary);
+    }
+
+    .button-fluor {
+      background: var(--accent-yellow);
+      color: var(--text-primary);
+      border: 1px solid rgba(233, 231, 120, 0.2);
+    }
+
+    .button-outline {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid rgba(36, 31, 33, 0.2);
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 20px var(--page-margin);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      background: rgba(242, 239, 234, 0.8);
+      backdrop-filter: blur(10px);
+      transition: var(--transition);
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--brand-dark);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-primary);
+      padding: 10px 20px;
+      border-radius: var(--radius-button);
+      font-size: 14px;
+      font-weight: 500;
+      transition: background var(--transition);
+    }
+
+    .nav-links a:hover {
+      background: var(--surface-secondary);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: var(--text-primary);
+    }
+
+    @media (max-width: 1023px) {
+      .nav-links {
+        display: none;
+      }
+      .menu-toggle {
+        display: block;
+      }
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 100px;
+    }
+
+    .hero-content {
+      grid-column: 1 / 15;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      z-index: 2;
+    }
+
+    .hero-image-wrapper {
+      grid-column: 12 / -1;
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      height: 70vh;
+      transform: translateY(40px);
+    }
+
+    @media (max-width: 1023px) {
+      .hero-content {
+        grid-column: 1 / -1;
+        margin-bottom: 40px;
+      }
+      .hero-image-wrapper {
+        grid-column: 1 / -1;
+        height: 50vh;
+        transform: none;
+      }
+    }
+
+    .hero-image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1.5s var(--ease-out);
+    }
+    
+    .hero-image-wrapper:hover img {
+      transform: scale(1.05);
+    }
+
+    /* Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .tag-nature { background: var(--accent-kraft); color: #fff; }
+    .tag-urban { background: var(--accent-coral); color: #fff; }
+
+    /* About Section */
+    .about {
+      background: var(--brand-dark);
+      color: var(--surface);
+      border-radius: 40px;
+      margin: 0 var(--page-margin);
+      padding: clamp(60px, 8vw, 120px) var(--page-margin);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(var(--grid-columns), 1fr);
+      gap: var(--grid-gap);
+      align-items: center;
+    }
+
+    .about-image {
+      grid-column: 2 / 10;
+      border-radius: 24px;
+      overflow: hidden;
+      aspect-ratio: 3/4;
+    }
+
+    .about-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-text {
+      grid-column: 12 / 23;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    @media (max-width: 1023px) {
+      .about-image, .about-text {
+        grid-column: 1 / -1;
+      }
+      .about-image {
+        margin-bottom: 40px;
+      }
+    }
+
+    /* Services / Collections */
+    .services-header {
+      grid-column: 1 / -1;
+      margin-bottom: 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+    }
+
+    .card-img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      overflow: hidden;
+    }
+
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1s var(--ease-out);
+    }
+    
+    .card:hover .card-img img {
+      transform: scale(1.05);
+    }
+
+    .card-content {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex-grow: 1;
+    }
+
+    .service-1 { grid-column: 1 / 9; }
+    .service-2 { grid-column: 9 / 17; }
+    .service-3 { grid-column: 17 / 25; }
+
+    @media (max-width: 1023px) {
+      .service-1, .service-2, .service-3 {
+        grid-column: 1 / -1;
+        margin-bottom: 24px;
+      }
+    }
+
+    /* Testimonials */
+    .testimonials {
+      background: var(--surface-secondary);
+    }
+    
+    .testimonial-wrap {
+      grid-column: 4 / 22;
+      text-align: center;
+    }
+
+    .testimonial-card {
+      background: var(--surface);
+      padding: 48px;
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+    }
+
+    .quote {
+      font-size: clamp(20px, 18px + 1vw, 32px);
+      line-height: 1.3;
+      color: var(--brand-dark);
+      margin-bottom: 24px;
+      font-weight: 500;
+    }
+
+    /* Contact Form */
+    .contact {
+      background: var(--background);
+    }
+
+    .contact-info {
+      grid-column: 1 / 10;
+    }
+
+    .contact-form {
+      grid-column: 12 / -1;
+      background: var(--surface);
+      padding: 40px;
+      border-radius: 24px;
+    }
+
+    @media (max-width: 1023px) {
+      .contact-info, .contact-form {
+        grid-column: 1 / -1;
+        margin-bottom: 40px;
+      }
+    }
+
+    .input-wrapper {
+      margin-bottom: 20px;
+    }
+
+    .input-wrapper input, .input-wrapper textarea {
+      width: 100%;
+      background: var(--background);
+      color: var(--text-primary);
+      padding: 18px 20px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-input);
+      font-family: var(--font-primary);
+      font-size: 16px;
+      transition: background var(--transition), border-color var(--transition);
+      outline: none;
+    }
+
+    .input-wrapper textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .input-wrapper input:focus, .input-wrapper textarea:focus {
+      background: var(--surface);
+      border-color: var(--brand-dark);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--brand-dark);
+      color: var(--surface-secondary);
+      padding: 60px var(--page-margin) 40px;
+      border-top-left-radius: 40px;
+      border-top-right-radius: 40px;
+    }
+    
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(var(--grid-columns), 1fr);
+      gap: var(--grid-gap);
+      margin-bottom: 60px;
+    }
+
+    .footer-col-1 { grid-column: 1 / 8; }
+    .footer-col-2 { grid-column: 12 / 16; }
+    .footer-col-3 { grid-column: 18 / -1; }
+
+    @media (max-width: 1023px) {
+      .footer-col-1, .footer-col-2, .footer-col-3 {
+        grid-column: 1 / -1;
+        margin-bottom: 32px;
+      }
+    }
+
+    .footer-link {
+      color: var(--surface-secondary);
+      text-decoration: none;
+      display: block;
+      margin-bottom: 12px;
+      opacity: 0.8;
+      transition: opacity var(--transition);
+    }
+    
+    .footer-link:hover {
+      opacity: 1;
+    }
+
+    .footer-bottom {
+      grid-column: 1 / -1;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      opacity: 0.6;
+    }
+
+    /* Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+    }
+    
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <header id="header">
+    <a href="#" class="logo">Arquiteto.</a>
+    <nav class="nav-links">
+      <a href="#sobre">Sobre Mim</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#resultados">Resultados</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <button class="menu-toggle">☰</button>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero container grid">
+      <div class="hero-content reveal active">
+        <span class="tag tag-nature">Sustentabilidade & Design</span>
+        <h1 class="title-1">Espaços que inspiram a vida.</h1>
+        <p class="body-big" style="color: var(--text-secondary); max-width: 80%;">
+          Criamos arquitetura orgânica e contemporânea, conectando pessoas, natureza e espaços urbanos com durabilidade e conforto.
+        </p>
+        <div style="display: flex; gap: 16px; margin-top: 16px; flex-wrap: wrap;">
+          <a href="#contato" class="button button-dark">Iniciar um Projeto</a>
+          <a href="#servicos" class="button button-outline">Ver Coleções</a>
+        </div>
+      </div>
+      <div class="hero-image-wrapper reveal active" style="transition-delay: 0.2s;">
+        <!-- Replacing placeholder with generated image -->
+        <img src="file:///C:/Users/carlo/.gemini/antigravity/brain/3f7b9cbb-319f-4edf-8a21-6414f77cc621/hero_architecture_1784582983494.jpg" alt="Casa sustentável contemporânea">
+      </div>
+    </section>
+
+    <!-- Sobre Mim -->
+    <section id="sobre" class="about reveal">
+      <div class="about-grid">
+        <div class="about-image">
+          <img src="file:///C:/Users/carlo/.gemini/antigravity/brain/3f7b9cbb-319f-4edf-8a21-6414f77cc621/architect_portrait_1784582991486.jpg" alt="Retrato do Arquiteto">
+        </div>
+        <div class="about-text">
+          <h2 class="title-2">Uma visão orientada ao futuro.</h2>
+          <p class="body-big">
+            Acreditamos que a arquitetura deve ser uma extensão natural do meio ambiente. Nosso foco é projetar soluções que combinam estética editorial, materiais duráveis e uma profunda conexão humana.
+          </p>
+          <p class="body">
+            Com mais de 10 anos transformando sonhos em estruturas tangíveis, cada projeto é uma oportunidade de redefinir o conforto e a sustentabilidade no meio urbano.
+          </p>
+          <div>
+            <a href="#contato" class="button button-fluor" style="margin-top: 16px;">Conheça minha história</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Serviços -->
+    <section id="servicos" class="container grid reveal">
+      <div class="services-header">
+        <div>
+          <h2 class="title-2">Serviços & Coleções</h2>
+          <p class="body-big" style="color: var(--text-secondary); margin-top: 8px;">Explore nossas abordagens especializadas para cada ambiente.</p>
+        </div>
+      </div>
+
+      <div class="card service-1">
+        <div class="card-img">
+          <img src="file:///C:/Users/carlo/.gemini/antigravity/brain/3f7b9cbb-319f-4edf-8a21-6414f77cc621/interior_design_1784582999878.jpg" alt="Design de Interiores">
+        </div>
+        <div class="card-content">
+          <span class="tag tag-nature" style="align-self: flex-start; margin-bottom: 12px;">Nature</span>
+          <h3 class="title-5">Design de Interiores</h3>
+          <p class="body" style="color: var(--text-muted);">Espaços internos imersivos, utilizando tons quentes, marfim e texturas orgânicas.</p>
+        </div>
+      </div>
+
+      <div class="card service-2">
+        <div class="card-img">
+          <img src="file:///C:/Users/carlo/.gemini/antigravity/brain/3f7b9cbb-319f-4edf-8a21-6414f77cc621/urban_project_1784583007693.jpg" alt="Projetos Urbanos">
+        </div>
+        <div class="card-content">
+          <span class="tag tag-urban" style="align-self: flex-start; margin-bottom: 12px;">Urban</span>
+          <h3 class="title-5">Projetos Urbanos</h3>
+          <p class="body" style="color: var(--text-muted);">Intervenções dinâmicas na cidade, combinando cores vibrantes e layouts fluidos.</p>
+        </div>
+      </div>
+
+      <div class="card service-3">
+        <div class="card-img">
+          <img src="file:///C:/Users/carlo/.gemini/antigravity/brain/3f7b9cbb-319f-4edf-8a21-6414f77cc621/sustainable_building_1784583015868.jpg" alt="Edificações Sustentáveis">
+        </div>
+        <div class="card-content">
+          <span class="tag tag-nature" style="background: var(--accent-green); align-self: flex-start; margin-bottom: 12px;">Golf</span>
+          <h3 class="title-5">Edificações Sustentáveis</h3>
+          <p class="body" style="color: var(--text-muted);">Construções que respeitam o amanhã, com máxima eficiência energética e integração verde.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resultados / Depoimentos -->
+    <section id="resultados" class="testimonials reveal">
+      <div class="container grid">
+        <div class="testimonial-wrap">
+          <h2 class="title-3" style="margin-bottom: 48px;">O que dizem sobre nós</h2>
+          <div class="testimonial-card">
+            <p class="quote">"O projeto superou todas as expectativas. A forma como a luz natural interage com os espaços em tons de bege e marfim trouxe uma paz incrível para nossa nova casa. Um trabalho verdadeiramente orgânico."</p>
+            <div style="display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 32px;">
+              <div style="width: 50px; height: 50px; border-radius: 50%; background: #ccc; overflow: hidden;">
+                <!-- Placeholder for client avatar -->
+                <img src="https://ui-avatars.com/api/?name=Mariana+Silva&background=c6af88&color=fff" alt="Mariana" style="width: 100%; height: 100%;">
+              </div>
+              <div style="text-align: left;">
+                <p class="body" style="font-weight: 700;">Mariana Silva</p>
+                <p class="body" style="font-size: 12px; color: var(--text-muted);">Cliente Residencial</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato" class="container grid reveal">
+      <div class="contact-info">
+        <h2 class="title-2">Vamos criar algo extraordinário juntos.</h2>
+        <p class="body-big" style="color: var(--text-secondary); margin-top: 24px; margin-bottom: 40px;">
+          Preencha o formulário ou entre em contato direto pelo WhatsApp para conversarmos sobre o seu próximo projeto.
+        </p>
+        <a href="https://wa.me/5511999999999" target="_blank" class="button button-fluor" style="font-size: 16px; padding: 16px 32px;">
+          Falar no WhatsApp
+        </a>
+      </div>
+      
+      <div class="contact-form">
+        <form onsubmit="event.preventDefault(); alert('Mensagem enviada com sucesso!');">
+          <div class="input-wrapper">
+            <input type="text" placeholder="Seu Nome Completo" required>
+          </div>
+          <div class="input-wrapper">
+            <input type="email" placeholder="Seu E-mail Profissional" required>
+          </div>
+          <div class="input-wrapper">
+            <textarea placeholder="Conte-me um pouco sobre o seu projeto..." required></textarea>
+          </div>
+          <button type="submit" class="button button-dark" style="width: 100%;">Enviar Mensagem</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-col-1">
+          <h2 class="logo" style="color: var(--surface); margin-bottom: 24px;">Arquiteto.</h2>
+          <p class="body" style="opacity: 0.8; max-width: 300px;">
+            Design orgânico, contemporâneo e sustentável para espaços que inspiram conexões humanas.
+          </p>
+        </div>
+        <div class="footer-col-2">
+          <h4 class="title-5" style="margin-bottom: 24px; color: var(--surface);">Navegação</h4>
+          <a href="#sobre" class="footer-link">Sobre Mim</a>
+          <a href="#servicos" class="footer-link">Coleções</a>
+          <a href="#resultados" class="footer-link">Resultados</a>
+          <a href="#contato" class="footer-link">Contato</a>
+        </div>
+        <div class="footer-col-3">
+          <h4 class="title-5" style="margin-bottom: 24px; color: var(--surface);">Redes Sociais</h4>
+          <a href="#" class="footer-link">Instagram</a>
+          <a href="#" class="footer-link">LinkedIn</a>
+          <a href="#" class="footer-link">Pinterest</a>
+          <a href="#" class="footer-link">Behance</a>
+        </div>
+        
+        <div class="footer-bottom">
+          <p>&copy; 2026 Arquiteto. Todos os direitos reservados.</p>
+          <p>Design Premium & Sustentável</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth Scroll using Lenis
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      direction: 'vertical',
+      gestureDirection: 'vertical',
+      smooth: true,
+      mouseMultiplier: 1,
+      smoothTouch: false,
+      touchMultiplier: 2,
+      infinite: false,
+    });
+
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+
+    // Scroll Reveal Animation using IntersectionObserver
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealOptions = {
+      threshold: 0.15,
+      rootMargin: "0px 0px -50px 0px"
+    };
+
+    const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) {
+          return;
+        } else {
+          entry.target.classList.add('active');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, revealOptions);
+
+    revealElements.forEach(el => {
+      revealOnScroll.observe(el);
+    });
+
+    // Header blur background on scroll
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.05)';
+      } else {
+        header.style.boxShadow = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
